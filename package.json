@@ -1,0 +1,27 @@
+{
+  "name": "ica-frame",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Frame: turn any screen into a digital photo frame with your Immich photos, a clock and photo details.",
+  "scripts": {
+    "dev": "vite",
+    "mock": "node dev/mock-immich-frame.ts",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "node --test 'src/**/*.test.ts'",
+    "build": "svelte-check --tsconfig ./tsconfig.json && vite build && ica-app validate dist",
+    "pack": "pnpm build && ica-app pack dist --out ica-app.zip"
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@immich-community-apps/sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "svelte": "^5.61.0",
+    "svelte-check": "^4.0.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.3"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nordwestt/immich-community-apps/main/packages/manifest/ica-app.schema.json",
+  "id": "ica-frame",
+  "name": "Frame",
+  "version": "1.0.0",
+  "description": "Turn any screen into a digital photo frame: a full-screen slideshow of your photos with a clock, the date, and when and where each photo was taken.",
+  "author": "Immich Community Apps",
+  "license": "MIT",
+  "icon": "icon.svg",
+  "entry": "index.html",
+  "engines": { "ica": "^1.0.0", "immich": ">=3.0.0 <5.0.0" },
+  "permissions": {
+    "immich": ["asset.read", "asset.view", "album.read", "person.read"]
+  },
+  "navigation": [
+    { "label": "Frame", "path": "/" },
+    { "label": "Choose photos", "path": "/photos" }
+  ],
+  "settings": [
+    { "key": "interval", "type": "number", "label": "Seconds per photo", "default": 20, "min": 3, "max": 3600 },
+    { "key": "fit", "type": "select", "label": "Photo fit", "default": "blur", "options": [
+      { "value": "blur", "label": "Whole photo, blurred background" },
+      { "value": "cover", "label": "Fill the screen (crops edges)" },
+      { "value": "contain", "label": "Whole photo, black bars" }
+    ] },
+    { "key": "transition", "type": "select", "label": "Transition", "default": "fade", "options": [
+      { "value": "fade", "label": "Crossfade" },
+      { "value": "slow", "label": "Slow crossfade" },
+      { "value": "none", "label": "None" }
+    ] },
+    { "key": "kenBurns", "type": "boolean", "label": "Slow zoom and pan", "default": true },
+    { "key": "pairPortraits", "type": "boolean", "label": "Show portrait photos side by side on wide screens", "default": true },
+    { "key": "clock", "type": "select", "label": "Clock", "default": "auto", "options": [
+      { "value": "auto", "label": "Like my device" },
+      { "value": "24h", "label": "24-hour" },
+      { "value": "12h", "label": "12-hour" },
+      { "value": "off", "label": "Hidden" }
+    ] },
+    { "key": "seconds", "type": "boolean", "label": "Show seconds", "default": false },
+    { "key": "date", "type": "select", "label": "Today's date", "default": "long", "options": [
+      { "value": "long", "label": "Tuesday, 15 December" },
+      { "value": "short", "label": "15/12/2026 (numbers)" },
+      { "value": "off", "label": "Hidden" }
+    ] },
+    { "key": "photoDate", "type": "boolean", "label": "Show when each photo was taken", "default": true },
+    { "key": "location", "type": "boolean", "label": "Show where each photo was taken", "default": true },
+    { "key": "people", "type": "boolean", "label": "Show who is in each photo", "default": false },
+    { "key": "progress", "type": "boolean", "label": "Progress bar", "default": true },
+    { "key": "night", "type": "select", "label": "At night", "default": "off", "options": [
+      { "value": "off", "label": "Keep going" },
+      { "value": "dim", "label": "Dim the screen" },
+      { "value": "clock", "label": "Show only the clock" }
+    ] },
+    { "key": "nightFrom", "type": "number", "label": "Night starts at (hour, 0–23)", "default": 22, "min": 0, "max": 23 },
+    { "key": "nightTo", "type": "number", "label": "Night ends at (hour, 0–23)", "default": 7, "min": 0, "max": 23 },
+    { "key": "quality", "type": "select", "label": "Image quality", "default": "preview", "options": [
+      { "value": "preview", "label": "Standard (fast, good up to about 1440p)" },
+      { "value": "fullsize", "label": "Full resolution (for 4K screens)" }
+    ] }
+  ]
+}
